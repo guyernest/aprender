@@ -13,6 +13,8 @@
 //!
 //! Writes `<out>/rust-<label>.json` (windows) and, with `T0_EDGE`, `<out>/edge-<label>.json`.
 
+#![allow(clippy::disallowed_methods)] // serde_json::json! expands to .unwrap(), as in chronos.rs
+
 use std::{fs, path::PathBuf, time::Instant};
 
 use aprender_forecast::t0::{Kernel, Model, Stages};
@@ -35,7 +37,11 @@ fn parse_args() -> Result<Args, String> {
     let (mut series, mut windows, mut out, mut edge) = (None, None, None, None);
     let mut it = std::env::args().skip(1);
     while let Some(a) = it.next() {
-        let mut value = |flag: &str| it.next().map(PathBuf::from).ok_or_else(|| format!("{flag} needs a value\n{USAGE}"));
+        let mut value = |flag: &str| {
+            it.next()
+                .map(PathBuf::from)
+                .ok_or_else(|| format!("{flag} needs a value\n{USAGE}"))
+        };
         match a.as_str() {
             "--help" | "-h" => return Err(USAGE.to_string()),
             "--series" => series = Some(value("--series")?),
@@ -67,11 +73,15 @@ fn to_f32(v: &Value) -> Result<Vec<f32>, String> {
     let a = v.as_array().ok_or("expected a JSON array of numbers")?;
     // f64 -> f32 is the intended rounding of the input, exactly as the Python reference does.
     #[allow(clippy::cast_possible_truncation)]
-    Ok(a.iter().map(|x| x.as_f64().map_or(f32::NAN, |x| x as f32)).collect())
+    Ok(a.iter()
+        .map(|x| x.as_f64().map_or(f32::NAN, |x| x as f32))
+        .collect())
 }
 
 fn usize_of(v: &Value, what: &str) -> Result<usize, String> {
-    v.as_u64().and_then(|x| usize::try_from(x).ok()).ok_or_else(|| format!("{what}: not a non-negative integer"))
+    v.as_u64()
+        .and_then(|x| usize::try_from(x).ok())
+        .ok_or_else(|| format!("{what}: not a non-negative integer"))
 }
 
 fn main() {
@@ -92,7 +102,11 @@ fn run() -> Result<(), String> {
         "dot" => Kernel::Dot,
         "gemm" => Kernel::Gemm,
         "prepacked" => Kernel::Prepacked,
-        other => return Err(format!("T0_KERNEL={other}: expected dot, gemm or prepacked")),
+        other => {
+            return Err(format!(
+                "T0_KERNEL={other}: expected dot, gemm or prepacked"
+            ))
+        }
     };
     let mmap = knob("T0_LOADER", "mmap") == "mmap";
     let series = read_json(&args.series)?;
@@ -103,19 +117,39 @@ fn run() -> Result<(), String> {
     let model = Model::load(&args.dir, kernel, mmap)?;
     let load_s = t.elapsed().as_secs_f64();
     let levels = &model.cfg.quantile_levels;
-    let col = |q: f64| levels.iter().position(|l| (l - q).abs() < 1e-6).ok_or_else(|| format!("quantile {q} is not a trained level"));
+    let col = |q: f64| {
+        levels
+            .iter()
+            .position(|l| (l - q).abs() < 1e-6)
+            .ok_or_else(|| format!("quantile {q} is not a trained level"))
+    };
     let cols = [col(0.1)?, col(0.5)?, col(0.9)?];
     let pick = |rows: &[Vec<f32>], k: usize| rows.iter().map(|r| r[cols[k]]).collect::<Vec<f32>>();
 
-    let all_series = series.as_array().ok_or("--series: expected a JSON array of series")?;
+    let all_series = series
+        .as_array()
+        .ok_or("--series: expected a JSON array of series")?;
     let mut out = Vec::new();
     let mut stages = Stages::default();
-    let windows = rolling["windows"].as_array().ok_or("--windows: no `windows` array")?;
+    let windows = rolling["windows"]
+        .as_array()
+        .ok_or("--windows: no `windows` array")?;
     for (i, w) in windows.iter().enumerate() {
-        let s = all_series.iter().find(|s| s["id"] == w["series"]).ok_or_else(|| format!("window {i}: series {} is not in --series", w["series"]))?;
-        let (h, origin) = (usize_of(&w["h"], "window h")?, usize_of(&w["origin"], "window origin")?);
+        let s = all_series
+            .iter()
+            .find(|s| s["id"] == w["series"])
+            .ok_or_else(|| format!("window {i}: series {} is not in --series", w["series"]))?;
+        let (h, origin) = (
+            usize_of(&w["h"], "window h")?,
+            usize_of(&w["origin"], "window origin")?,
+        );
         let y = to_f32(&s["y"])?;
-        let ctx = y.get(..origin).ok_or_else(|| format!("window {i}: origin {origin} is past the series ({} values)", y.len()))?;
+        let ctx = y.get(..origin).ok_or_else(|| {
+            format!(
+                "window {i}: origin {origin} is past the series ({} values)",
+                y.len()
+            )
+        })?;
         let t = Instant::now();
         let (q, st) = model.predict(ctx, h)?;
         let secs = t.elapsed().as_secs_f64();
@@ -123,15 +157,20 @@ fn run() -> Result<(), String> {
         stages.attention += st.attention;
         stages.mlp += st.mlp;
         stages.decode += st.decode;
-        out.push(json!({"series": w["series"], "h": h, "origin": origin, "secs": secs,
-            "lo": pick(&q, 0), "yhat": pick(&q, 1), "hi": pick(&q, 2)}));
+        out.push(
+            json!({"series": w["series"], "h": h, "origin": origin, "secs": secs,
+            "lo": pick(&q, 0), "yhat": pick(&q, 1), "hi": pick(&q, 2)}),
+        );
         if i % 25 == 0 {
             println!("{i} {} {h} {secs:.3}", w["series"]);
         }
     }
 
     if std::env::var("T0_EDGE").is_ok() {
-        let edge = args.edge.as_ref().ok_or_else(|| format!("T0_EDGE is set but --edge is not\n{USAGE}"))?;
+        let edge = args
+            .edge
+            .as_ref()
+            .ok_or_else(|| format!("T0_EDGE is set but --edge is not\n{USAGE}"))?;
         let fx = read_json(edge)?;
         let mut cases = Vec::new();
         for c in fx["cases"].as_array().ok_or("--edge: no `cases` array")? {
@@ -141,7 +180,10 @@ fn run() -> Result<(), String> {
                 Err(e) => json!({"name": c["name"], "error": e}),
             });
         }
-        let body = serde_json::to_vec(&json!({"model": format!("t0-rust-{}", args.label), "cases": cases})).map_err(|e| e.to_string())?;
+        let body = serde_json::to_vec(
+            &json!({"model": format!("t0-rust-{}", args.label), "cases": cases}),
+        )
+        .map_err(|e| e.to_string())?;
         let path = args.out.join(format!("edge-{}.json", args.label));
         fs::write(&path, body).map_err(|e| format!("{}: {e}", path.display()))?;
     }
@@ -151,7 +193,9 @@ fn run() -> Result<(), String> {
     for ctx in [64usize, 365, 739, 1460, 4096] {
         // The index is a small integer, exactly representable in f32.
         #[allow(clippy::cast_precision_loss)]
-        let y: Vec<f32> = (0..ctx).map(|i| 100.0 + 20.0 * ((i % 7) as f32 - 3.0) + 0.05 * i as f32).collect();
+        let y: Vec<f32> = (0..ctx)
+            .map(|i| 100.0 + 20.0 * ((i % 7) as f32 - 3.0) + 0.05 * i as f32)
+            .collect();
         model.predict(&y, 28)?;
         let mut ms = Vec::new();
         for _ in 0..6 {
@@ -179,7 +223,11 @@ fn run() -> Result<(), String> {
         "bench": bench, "windows": out,
     });
     let path = args.out.join(format!("rust-{}.json", args.label));
-    fs::write(&path, serde_json::to_vec(&report).map_err(|e| e.to_string())?).map_err(|e| format!("{}: {e}", path.display()))?;
+    fs::write(
+        &path,
+        serde_json::to_vec(&report).map_err(|e| e.to_string())?,
+    )
+    .map_err(|e| format!("{}: {e}", path.display()))?;
     println!(
         "{} [{kernel:?}, {}]: load {load_s:.2}s, median {:.1} ms/call; stages attn {:.1} mlp {:.1} ms",
         args.label,
