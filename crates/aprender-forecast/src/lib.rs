@@ -58,6 +58,7 @@ pub mod np;
 pub mod prophet;
 pub mod regressors;
 pub mod safetensors;
+pub mod t0;
 
 /// The SC1 wall swept over freq x growth x holiday shape (WR-04). Test-only, so it stays in
 /// `--lib` reach without entering the public surface — and NOT `#[ignore]`d: the whole

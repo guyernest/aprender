@@ -30,6 +30,10 @@ schemars = "1.0"
 # F16/BF16 decode in the safetensors reader (Chronos-Bolt ships f32; the default
 # embedded build is the derived f16).
 half = { workspace = true }
+# The t0 checkpoints (406 MB alpha, 1,022 MB gamma) are MAPPED, not copied: spike 042a measured
+# 381 MB resident against 1,282 MB for a decoded copy. Read-only mapping, see the SAFETY comments
+# in src/t0.rs.
+memmap2 = "0.9"
 
 [dev-dependencies]
 # Test-side reader for contracts/*.yaml equation tolerances (test_support).
