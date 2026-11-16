@@ -2,7 +2,8 @@
 name = "aprender-forecast"
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+# src/t0.rs is a port of Apache-2.0 code (tfc-t0 0.6.1); see NOTICE and LICENSE-APACHE.
+license = "MIT AND Apache-2.0"
 repository.workspace = true
 authors.workspace = true
 rust-version.workspace = true

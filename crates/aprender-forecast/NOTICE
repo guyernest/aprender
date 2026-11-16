@@ -1,0 +1,29 @@
+aprender-forecast
+Copyright the aprender contributors. Licensed under the MIT License (see the
+workspace LICENSE), except as stated below.
+
+src/t0.rs is a modified work: a Rust port of the forward pass of T0 (tfc-t0
+0.6.1, https://pypi.org/project/tfc-t0/0.6.1/), which is licensed under the
+Apache License 2.0 (a copy is in LICENSE-APACHE in this directory). The port
+re-implements the alpha and gamma checkpoints' inference path over this
+workspace's kernels; it carries no model weights. The NOTICE file distributed
+with tfc-t0 0.6.1 reads, verbatim:
+
+----------------------------------------------------------------------------
+T0 (tfc-t0)
+Copyright 2026 The Forecasting Company
+
+This product includes software developed at Datadog (https://www.datadoghq.com/),
+Copyright 2025 Datadog, Inc., licensed under the Apache License 2.0.
+Source: https://github.com/DataDog/toto
+
+This product includes software derived from Chronos-2 by Amazon.com, Inc. or
+its affiliates, Copyright Amazon.com, Inc. All Rights Reserved, licensed under
+the Apache License 2.0.
+Source: https://github.com/amazon-science/chronos-forecasting
+
+The MLX runtime's rotary position implementation follows the behavior of
+rotary-embedding-torch, Copyright (c) 2020 Phil Wang, licensed under the MIT
+License.
+Source: https://github.com/lucidrains/rotary-embedding-torch
+----------------------------------------------------------------------------
