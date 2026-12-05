@@ -1,0 +1,61 @@
+--- widget/board-original.src.html	2026-12-04 14:21:24
++++ widget/board-maia.src.html	2026-12-04 14:23:20
+@@ -148,6 +148,8 @@
+       pointer-events: none;
+       z-index: 10;
+     }
++    /* Spike 050: keep the overlay square with the board */
++    .board-area { align-self: flex-start; }
+ 
+     /* === Side panel === */
+     .side-panel {
+@@ -227,6 +229,8 @@
+     .layer-pill[data-active="true"][data-layer="last_move"]    { background: rgba(59,130,246,0.20); color: #3B82F6; }
+     /* Phase 3 D-MOTIF-03 + REVIEWS C-3: cyan motif pill (#06B6D4) */
+     .layer-pill[data-active="true"][data-layer="motifs"]       { background: rgba(6,182,212,0.20);  color: #06B6D4; }
++    .layer-pill[data-active="true"][data-layer="traps"]        { background: rgba(249,115,22,0.20); color: #F97316; }
++    .layer-pill[data-active="true"][data-layer="human"]        { background: rgba(236,72,153,0.20); color: #EC4899; }
+ 
+     /* === Commentary panel === */
+     .commentary {
+@@ -284,6 +288,13 @@
+             <marker id="arrowhead-motif" markerWidth="4" markerHeight="3" refX="3.5" refY="1.5" orient="auto">
+               <polygon points="0 0, 4 1.5, 0 3" fill="#06B6D4"/>
+             </marker>
++            <!-- Spike 050: Maia layers. Orange = COLOR_MISTAKE (natural move that loses), pink = human-likely move -->
++            <marker id="arrowhead-trap" markerWidth="4" markerHeight="3" refX="3.5" refY="1.5" orient="auto">
++              <polygon points="0 0, 4 1.5, 0 3" fill="#F97316"/>
++            </marker>
++            <marker id="arrowhead-human" markerWidth="4" markerHeight="3" refX="3.5" refY="1.5" orient="auto">
++              <polygon points="0 0, 4 1.5, 0 3" fill="#EC4899"/>
++            </marker>
+           </defs>
+         </svg>
+       </div>
+@@ -320,7 +331,7 @@
+     };
+     // Phase 3 D-MOTIF-03: motifs is default-visible because players SEE the
+     // tactic, reinforcing the coaching narrative visually. REVIEWS C-3: cyan.
+-    const DEFAULT_LAYERS_VISIBLE = new Set(['best', 'last_move', 'motifs']);
++    const DEFAULT_LAYERS_VISIBLE = new Set(['best', 'last_move', 'motifs', 'traps']);
+     const MAX_ARROWS = 5; // D-06: avoid visual clutter
+     // Protocol method name for postMessage tool-result notifications. Hoisted
+     // to a constant so a typo causes a compile-time symbol error rather than
+@@ -776,6 +787,8 @@
+         { id: 'threats',      label: 'Threats' },
+         { id: 'last_move',    label: 'Last move' },
+         { id: 'motifs',       label: 'Tactics' },
++        { id: 'traps',        label: 'Traps' },
++        { id: 'human',        label: 'At your level' },
+       ];
+       for (const k of KNOWN_LAYERS) {
+         const present = layers.some((l) => l.name === k.id);
+@@ -865,6 +878,8 @@
+                      : layerName === 'alternatives' ? 'arrowhead-alt'
+                      : layerName === 'threats'      ? 'arrowhead-threat'
+                      : layerName === 'motifs'       ? 'arrowhead-motif'
++                     : layerName === 'traps'        ? 'arrowhead-trap'
++                     : layerName === 'human'        ? 'arrowhead-human'
+                      :                                'arrowhead-best';
+       line.setAttribute('marker-end', `url(#${markerId})`);
+       return line;

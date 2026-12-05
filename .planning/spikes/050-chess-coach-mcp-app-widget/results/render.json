@@ -1,0 +1,226 @@
+[
+ {
+  "widget": "board-original.dist.html",
+  "i": 0,
+  "arrows": {
+   "best": 1
+  },
+  "pills": [
+   "best+"
+  ],
+  "host_log": [
+   "ui/initialize",
+   "ui/notifications/initialized",
+   "ui/notifications/size-changed"
+  ]
+ },
+ {
+  "widget": "board-original.dist.html",
+  "i": 1,
+  "arrows": {
+   "best": 1
+  },
+  "pills": [
+   "best+"
+  ],
+  "host_log": [
+   "ui/initialize",
+   "ui/notifications/initialized",
+   "ui/notifications/size-changed"
+  ]
+ },
+ {
+  "widget": "board-original.dist.html",
+  "i": 2,
+  "arrows": {
+   "best": 1
+  },
+  "pills": [
+   "best+"
+  ],
+  "host_log": [
+   "ui/initialize",
+   "ui/notifications/initialized",
+   "ui/notifications/size-changed"
+  ]
+ },
+ {
+  "widget": "board-original.dist.html",
+  "i": 3,
+  "arrows": {
+   "best": 1
+  },
+  "pills": [
+   "best+"
+  ],
+  "host_log": [
+   "ui/initialize",
+   "ui/notifications/initialized",
+   "ui/notifications/size-changed"
+  ]
+ },
+ {
+  "widget": "board-original.dist.html",
+  "i": 4,
+  "arrows": {
+   "best": 1
+  },
+  "pills": [
+   "best+"
+  ],
+  "host_log": [
+   "ui/initialize",
+   "ui/notifications/initialized",
+   "ui/notifications/size-changed"
+  ]
+ },
+ {
+  "widget": "board-original.dist.html",
+  "i": 5,
+  "arrows": {
+   "best": 1
+  },
+  "pills": [
+   "best+"
+  ],
+  "host_log": [
+   "ui/initialize",
+   "ui/notifications/initialized",
+   "ui/notifications/size-changed"
+  ]
+ },
+ {
+  "widget": "board-maia.dist.html",
+  "i": 0,
+  "arrows": {
+   "trap": 2,
+   "best": 1
+  },
+  "pills": [
+   "best+",
+   "traps+",
+   "human-"
+  ],
+  "host_log": [
+   "ui/initialize",
+   "ui/notifications/initialized"
+  ],
+  "arrows_with_human_on": {
+   "trap": 2,
+   "best": 1,
+   "human": 2
+  }
+ },
+ {
+  "widget": "board-maia.dist.html",
+  "i": 1,
+  "arrows": {
+   "trap": 2,
+   "best": 1
+  },
+  "pills": [
+   "best+",
+   "traps+",
+   "human-"
+  ],
+  "host_log": [
+   "ui/initialize",
+   "ui/notifications/initialized",
+   "ui/notifications/size-changed"
+  ],
+  "arrows_with_human_on": {
+   "trap": 2,
+   "best": 1,
+   "human": 2
+  }
+ },
+ {
+  "widget": "board-maia.dist.html",
+  "i": 2,
+  "arrows": {
+   "trap": 2,
+   "best": 1
+  },
+  "pills": [
+   "best+",
+   "traps+",
+   "human-"
+  ],
+  "host_log": [
+   "ui/initialize",
+   "ui/notifications/initialized",
+   "ui/notifications/size-changed"
+  ],
+  "arrows_with_human_on": {
+   "trap": 2,
+   "best": 1,
+   "human": 2
+  }
+ },
+ {
+  "widget": "board-maia.dist.html",
+  "i": 3,
+  "arrows": {
+   "trap": 2,
+   "best": 1
+  },
+  "pills": [
+   "best+",
+   "traps+",
+   "human-"
+  ],
+  "host_log": [
+   "ui/initialize",
+   "ui/notifications/initialized",
+   "ui/notifications/size-changed"
+  ],
+  "arrows_with_human_on": {
+   "trap": 2,
+   "best": 1,
+   "human": 2
+  }
+ },
+ {
+  "widget": "board-maia.dist.html",
+  "i": 4,
+  "arrows": {
+   "trap": 1,
+   "best": 1
+  },
+  "pills": [
+   "best+",
+   "traps+",
+   "human-"
+  ],
+  "host_log": [
+   "ui/initialize",
+   "ui/notifications/initialized",
+   "ui/notifications/size-changed"
+  ],
+  "arrows_with_human_on": {
+   "trap": 1,
+   "best": 1,
+   "human": 3
+  }
+ },
+ {
+  "widget": "board-maia.dist.html",
+  "i": 5,
+  "arrows": {
+   "best": 1
+  },
+  "pills": [
+   "best+",
+   "human-"
+  ],
+  "host_log": [
+   "ui/initialize",
+   "ui/notifications/initialized",
+   "ui/notifications/size-changed"
+  ],
+  "arrows_with_human_on": {
+   "best": 1,
+   "human": 3
+  }
+ }
+]

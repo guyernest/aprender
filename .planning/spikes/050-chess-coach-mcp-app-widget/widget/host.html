@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- Spike 050: a minimal MCP Apps host for local rendering tests. It iframes the board widget, answers its
+     `ui/initialize` handshake, then pushes one tool result (`ui/notifications/tool-result`), as Claude Desktop and
+     `cargo pmcp preview` do.   host.html?w=board-maia.dist.html&i=0   (payload i from ../results/payloads.json) -->
+<html><head><meta charset="utf-8"><title>spike-050 host</title>
+<style>body{margin:0;background:#1a1a1a}iframe{border:0;width:760px;height:560px}</style></head>
+<body><iframe id="w"></iframe>
+<script>
+const qs = new URLSearchParams(location.search);
+const frame = document.getElementById('w');
+window.hostLog = [];
+fetch(qs.get('p') || '../results/payloads.json').then(r => r.json()).then(all => {
+  const rec = all[Number(qs.get('i') || 0)];
+  window.addEventListener('message', (e) => {
+    if (e.source !== frame.contentWindow) return;
+    const m = e.data; window.hostLog.push(m.method || ('reply ' + m.id));
+    if (m.method === 'ui/initialize') {
+      frame.contentWindow.postMessage({ jsonrpc: '2.0', id: m.id, result: {
+        protocolVersion: m.params.protocolVersion, hostInfo: { name: 'spike-050-host', version: '0.0.1' },
+        hostCapabilities: {}, hostContext: { theme: 'dark' } } }, '*');
+    } else if (m.method === 'ui/notifications/initialized') {
+      frame.contentWindow.postMessage({ jsonrpc: '2.0', method: 'ui/notifications/tool-result',
+        params: { content: [{ type: 'text', text: rec.payload.commentary }], structuredContent: rec.payload } }, '*');
+    } else if (m.id !== undefined && m.method) {
+      frame.contentWindow.postMessage({ jsonrpc: '2.0', id: m.id, result: {} }, '*');
+    }
+  });
+  frame.src = qs.get('w');
+});
+</script></body></html>

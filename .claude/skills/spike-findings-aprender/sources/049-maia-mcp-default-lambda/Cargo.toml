@@ -1,0 +1,36 @@
+[package]
+name = "maia-mcp-cloud"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Spike 049: the spike-047 Rust Maia-2 behind ONE stateless pmcp `predict_moves` tool, on default arm64
+# Lambda (`bootstrap`, loopback pattern of spike 026) or locally (`server`). Weights from the deployment
+# package (MAIA_DIR) or from S3 (MAIA_S3).
+[workspace]
+
+[[bin]]
+name = "bootstrap"
+path = "src/bin/bootstrap.rs"
+
+[[bin]]
+name = "server"
+path = "src/bin/server.rs"
+
+[dependencies]
+maia2 = { path = "../047-maia2-rust-forward-parity", package = "maia2-rust-forward-parity" }
+pmcp = { version = "2.19", features = ["streamable-http", "schema-generation"] }
+schemars = "1.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "fs", "io-util"] }
+once_cell = "1.19"
+aws-config = { version = "1", features = ["behavior-version-latest"] }
+aws-sdk-s3 = "1"
+lambda_http = "0.13"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+debug = false

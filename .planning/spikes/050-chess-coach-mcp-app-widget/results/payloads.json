@@ -1,0 +1,909 @@
+[
+ {
+  "kind": "warning, came true",
+  "fen": "r1k1r3/pp1b1Npp/5n2/n7/8/8/PP2BPPP/2B1K1NR b K - 2 18",
+  "elo_self": 1186,
+  "elo_oppo": 1182,
+  "tc": "blitz",
+  "played": "d7b5",
+  "mass_048": 0.475,
+  "grades_048": {
+   "best": "e8e7",
+   "best_cp": 186,
+   "nodes": 120000,
+   "moves": {
+    "a5c4": {
+     "cp": 124,
+     "drop": 0.10524403434596019
+    },
+    "a5c6": {
+     "cp": -99,
+     "drop": 0.5099193119669704
+    },
+    "c8c7": {
+     "cp": 134,
+     "drop": 0.08783462214610771
+    },
+    "d7b5": {
+     "cp": -443,
+     "drop": 1.0023054996427472
+    },
+    "d7e6": {
+     "cp": -86,
+     "drop": 0.48666769604551774
+    },
+    "d7g4": {
+     "cp": -152,
+     "drop": 0.6024033483361377
+    },
+    "e8e7": {
+     "cp": 216,
+     "drop": 0.0
+    },
+    "f6d5": {
+     "cp": -96,
+     "drop": 0.5045704093526753
+    },
+    "f6e4": {
+     "cp": 61,
+     "drop": 0.21781445135902056
+    }
+   }
+  },
+  "payload": {
+   "fen": "r1k1r3/pp1b1Npp/5n2/n7/8/8/PP2BPPP/2B1K1NR b K - 2 18",
+   "layers": [
+    {
+     "name": "traps",
+     "arrows": [
+      {
+       "from": "d7",
+       "to": "b5",
+       "color": "#F97316",
+       "label": "Bb5"
+      },
+      {
+       "from": "d7",
+       "to": "g4",
+       "color": "#F97316",
+       "label": "Bg4"
+      }
+     ],
+     "highlights": [
+      {
+       "square": "b5",
+       "color": "#F97316"
+      },
+      {
+       "square": "g4",
+       "color": "#F97316"
+      }
+     ],
+     "default_visible": true
+    },
+    {
+     "name": "best",
+     "arrows": [
+      {
+       "from": "e8",
+       "to": "e7",
+       "color": "#22C55E",
+       "label": "Re7"
+      }
+     ],
+     "highlights": [],
+     "default_visible": true
+    },
+    {
+     "name": "human",
+     "arrows": [
+      {
+       "from": "d7",
+       "to": "b5",
+       "color": "#EC4899",
+       "label": "Bb5"
+      },
+      {
+       "from": "a5",
+       "to": "c4",
+       "color": "#EC4899",
+       "label": "Nc4"
+      },
+      {
+       "from": "d7",
+       "to": "g4",
+       "color": "#EC4899",
+       "label": "Bg4"
+      }
+     ],
+     "highlights": [],
+     "default_visible": false
+    }
+   ],
+   "commentary": "Careful \u2014 this position is a trap at your level. Bb5 looks natural: 30% of 1186-rated blitz players play it, but it drops about 6.8 pawns. Altogether 48% of players at your rating choose a move that loses here. The engine's move is Re7.",
+   "eval_display": {
+    "score": "-2.1",
+    "bar_pct": 25.5
+   }
+  },
+  "warn": true,
+  "mass": 0.475,
+  "n_cands": 8,
+  "grades": {
+   "d7b5": {
+    "p": 0.29783278703689575,
+    "cp": -470,
+    "drop": 1.0737610443799692
+   },
+   "a5c4": {
+    "p": 0.17251430451869965,
+    "cp": 120,
+    "drop": 0.15738914085909883
+   },
+   "d7g4": {
+    "p": 0.0946141928434372,
+    "cp": -172,
+    "drop": 0.6812712171510307
+   },
+   "c8c7": {
+    "p": 0.08895201981067657,
+    "cp": 110,
+    "drop": 0.1749979079761641
+   },
+   "f6e4": {
+    "p": 0.068021759390831,
+    "cp": 98,
+    "drop": 0.1962990938129705
+   },
+   "d7e6": {
+    "p": 0.054774634540081024,
+    "cp": -92,
+    "drop": 0.5425628339534786
+   },
+   "e8e7": {
+    "p": 0.036532409489154816,
+    "cp": 238,
+    "drop": 0.0
+   },
+   "f6d5": {
+    "p": 0.02788613736629486,
+    "cp": -62,
+    "drop": 0.4884397928826677
+   }
+  },
+  "timing": {
+   "maia_wall_s": 1.87,
+   "maia_server_ms": 104.20940300000001,
+   "lambda_duration_ms": 1202.59,
+   "cold": false,
+   "graviton": "Neoverse-N1 (Graviton2)",
+   "engine_s": 1.691,
+   "engine_searches": 9
+  }
+ },
+ {
+  "kind": "warning, came true",
+  "fen": "rnb1k1nr/pp3ppp/1qp5/3pP3/N3P3/5P2/PPP1KbPP/R1BQ1BNR b kq - 6 7",
+  "elo_self": 1559,
+  "elo_oppo": 1541,
+  "tc": "blitz",
+  "played": "b6b5",
+  "mass_048": 0.655,
+  "grades_048": {
+   "best": "b6d4",
+   "best_cp": -59,
+   "nodes": 120000,
+   "moves": {
+    "b6a5": {
+     "cp": -335,
+     "drop": 0.4406638467658601
+    },
+    "b6a6": {
+     "cp": -309,
+     "drop": 0.40634109664928186
+    },
+    "b6b4": {
+     "cp": -484,
+     "drop": 0.6037223750677163
+    },
+    "b6b5": {
+     "cp": -501,
+     "drop": 0.6188162726870589
+    },
+    "b6d4": {
+     "cp": -54,
+     "drop": 0.0
+    }
+   }
+  },
+  "payload": {
+   "fen": "rnb1k1nr/pp3ppp/1qp5/3pP3/N3P3/5P2/PPP1KbPP/R1BQ1BNR b kq - 6 7",
+   "layers": [
+    {
+     "name": "traps",
+     "arrows": [
+      {
+       "from": "b6",
+       "to": "b5",
+       "color": "#F97316",
+       "label": "Qb5+"
+      },
+      {
+       "from": "b6",
+       "to": "a5",
+       "color": "#F97316",
+       "label": "Qa5"
+      }
+     ],
+     "highlights": [
+      {
+       "square": "b5",
+       "color": "#F97316"
+      },
+      {
+       "square": "a5",
+       "color": "#F97316"
+      }
+     ],
+     "default_visible": true
+    },
+    {
+     "name": "best",
+     "arrows": [
+      {
+       "from": "b6",
+       "to": "d4",
+       "color": "#22C55E",
+       "label": "Qd4"
+      }
+     ],
+     "highlights": [],
+     "default_visible": true
+    },
+    {
+     "name": "human",
+     "arrows": [
+      {
+       "from": "b6",
+       "to": "b5",
+       "color": "#EC4899",
+       "label": "Qb5+"
+      },
+      {
+       "from": "b6",
+       "to": "d4",
+       "color": "#EC4899",
+       "label": "Qd4"
+      },
+      {
+       "from": "b6",
+       "to": "a5",
+       "color": "#EC4899",
+       "label": "Qa5"
+      }
+     ],
+     "highlights": [],
+     "default_visible": false
+    }
+   ],
+   "commentary": "Careful \u2014 this position is a trap at your level. Qb5+ looks natural: 33% of 1559-rated blitz players play it, but it drops about 4.4 pawns. Altogether 66% of players at your rating choose a move that loses here. The engine's move is Qd4.",
+   "eval_display": {
+    "score": "+0.8",
+    "bar_pct": 60.2
+   }
+  },
+  "warn": true,
+  "mass": 0.655,
+  "n_cands": 5,
+  "grades": {
+   "b6b5": {
+    "p": 0.3332626521587372,
+    "cp": -526,
+    "drop": 0.5963666350288234
+   },
+   "b6d4": {
+    "p": 0.26115933060646057,
+    "cp": -70,
+    "drop": 0.0
+   },
+   "b6a5": {
+    "p": 0.13980518281459808,
+    "cp": -317,
+    "drop": 0.373656075166395
+   },
+   "b6a6": {
+    "p": 0.1392756849527359,
+    "cp": -306,
+    "drop": 0.3588368630164739
+   },
+   "b6b4": {
+    "p": 0.04283813387155533,
+    "cp": -510,
+    "drop": 0.5831024471501036
+   }
+  },
+  "timing": {
+   "maia_wall_s": 0.373,
+   "maia_server_ms": 103.396537,
+   "lambda_duration_ms": 105.67,
+   "cold": false,
+   "graviton": "Neoverse-N1 (Graviton2)",
+   "engine_s": 1.122,
+   "engine_searches": 6
+  }
+ },
+ {
+  "kind": "warning, came true",
+  "fen": "rn1q1rk1/pp1b2bp/4pnp1/1Bp5/3pP3/2N2N2/PPP2PPP/R1BQR1K1 w - - 0 11",
+  "elo_self": 848,
+  "elo_oppo": 857,
+  "tc": "blitz",
+  "played": "c3e2",
+  "mass_048": 0.34,
+  "grades_048": {
+   "best": "b5d7",
+   "best_cp": -82,
+   "nodes": 120000,
+   "moves": {
+    "b5d7": {
+     "cp": -79,
+     "drop": 0.0
+    },
+    "c1g5": {
+     "cp": -403,
+     "drop": 0.48048652228814437
+    },
+    "c3e2": {
+     "cp": -505,
+     "drop": 0.5806369690890193
+    },
+    "e4e5": {
+     "cp": -92,
+     "drop": 0.017945582428478213
+    },
+    "f3d4": {
+     "cp": -510,
+     "drop": 0.584901659933653
+    }
+   }
+  },
+  "payload": {
+   "fen": "rn1q1rk1/pp1b2bp/4pnp1/1Bp5/3pP3/2N2N2/PPP2PPP/R1BQR1K1 w - - 0 11",
+   "layers": [
+    {
+     "name": "traps",
+     "arrows": [
+      {
+       "from": "f3",
+       "to": "d4",
+       "color": "#F97316",
+       "label": "Nxd4"
+      },
+      {
+       "from": "c3",
+       "to": "e2",
+       "color": "#F97316",
+       "label": "Ne2"
+      }
+     ],
+     "highlights": [
+      {
+       "square": "d4",
+       "color": "#F97316"
+      },
+      {
+       "square": "e2",
+       "color": "#F97316"
+      }
+     ],
+     "default_visible": true
+    },
+    {
+     "name": "best",
+     "arrows": [
+      {
+       "from": "b5",
+       "to": "d7",
+       "color": "#22C55E",
+       "label": "Bxd7"
+      }
+     ],
+     "highlights": [],
+     "default_visible": true
+    },
+    {
+     "name": "human",
+     "arrows": [
+      {
+       "from": "b5",
+       "to": "d7",
+       "color": "#EC4899",
+       "label": "Bxd7"
+      },
+      {
+       "from": "f3",
+       "to": "d4",
+       "color": "#EC4899",
+       "label": "Nxd4"
+      },
+      {
+       "from": "c3",
+       "to": "e2",
+       "color": "#EC4899",
+       "label": "Ne2"
+      }
+     ],
+     "highlights": [],
+     "default_visible": false
+    }
+   ],
+   "commentary": "Careful \u2014 this position is a trap at your level. Nxd4 looks natural: 23% of 848-rated blitz players play it, but it drops about 4.6 pawns. Altogether 34% of players at your rating choose a move that loses here. The engine's move is Bxd7.",
+   "eval_display": {
+    "score": "-0.5",
+    "bar_pct": 43.7
+   }
+  },
+  "warn": true,
+  "mass": 0.34,
+  "n_cands": 5,
+  "grades": {
+   "b5d7": {
+    "p": 0.49845027923583984,
+    "cp": -70,
+    "drop": 0.03454596742212612
+   },
+   "f3d4": {
+    "p": 0.23326028883457184,
+    "cp": -508,
+    "drop": 0.6394133725740168
+   },
+   "c3e2": {
+    "p": 0.07782498002052307,
+    "cp": -497,
+    "drop": 0.6299038747138186
+   },
+   "e4e5": {
+    "p": 0.07340273261070251,
+    "cp": -80,
+    "drop": 0.0526092955890205
+   },
+   "c1g5": {
+    "p": 0.028850248083472252,
+    "cp": -383,
+    "drop": 0.5139884383680556
+   }
+  },
+  "timing": {
+   "maia_wall_s": 0.368,
+   "maia_server_ms": 102.790687,
+   "lambda_duration_ms": 105.46,
+   "cold": false,
+   "graviton": "Neoverse-N1 (Graviton2)",
+   "engine_s": 1.118,
+   "engine_searches": 6
+  }
+ },
+ {
+  "kind": "warning, came true",
+  "fen": "r2qkbnr/pp2pppp/8/3pP3/3n2b1/5N2/PP1N1PPP/R1BQKB1R w KQkq - 0 8",
+  "elo_self": 1267,
+  "elo_oppo": 1260,
+  "tc": "blitz",
+  "played": "f1e2",
+  "mass_048": 0.381,
+  "grades_048": {
+   "best": "f3d4",
+   "best_cp": 525,
+   "nodes": 120000,
+   "moves": {
+    "d1a4": {
+     "cp": 489,
+     "drop": 0.03075391384588566
+    },
+    "f1e2": {
+     "cp": -166,
+     "drop": 1.0436230340623835
+    },
+    "f3d4": {
+     "cp": 515,
+     "drop": 0.008244692033901213
+    },
+    "h2h3": {
+     "cp": -11,
+     "drop": 0.7674311973593827
+    }
+   }
+  },
+  "payload": {
+   "fen": "r2qkbnr/pp2pppp/8/3pP3/3n2b1/5N2/PP1N1PPP/R1BQKB1R w KQkq - 0 8",
+   "layers": [
+    {
+     "name": "traps",
+     "arrows": [
+      {
+       "from": "h2",
+       "to": "h3",
+       "color": "#F97316",
+       "label": "h3"
+      },
+      {
+       "from": "f1",
+       "to": "e2",
+       "color": "#F97316",
+       "label": "Be2"
+      }
+     ],
+     "highlights": [
+      {
+       "square": "h3",
+       "color": "#F97316"
+      },
+      {
+       "square": "e2",
+       "color": "#F97316"
+      }
+     ],
+     "default_visible": true
+    },
+    {
+     "name": "best",
+     "arrows": [
+      {
+       "from": "f3",
+       "to": "d4",
+       "color": "#22C55E",
+       "label": "Nxd4"
+      }
+     ],
+     "highlights": [],
+     "default_visible": true
+    },
+    {
+     "name": "human",
+     "arrows": [
+      {
+       "from": "d1",
+       "to": "a4",
+       "color": "#EC4899",
+       "label": "Qa4+"
+      },
+      {
+       "from": "h2",
+       "to": "h3",
+       "color": "#EC4899",
+       "label": "h3"
+      },
+      {
+       "from": "f1",
+       "to": "e2",
+       "color": "#EC4899",
+       "label": "Be2"
+      }
+     ],
+     "highlights": [],
+     "default_visible": false
+    }
+   ],
+   "commentary": "Careful \u2014 this position is a trap at your level. h3 looks natural: 23% of 1267-rated blitz players play it, but it drops about 5.8 pawns. Altogether 38% of players at your rating choose a move that loses here. The engine's move is Nxd4.",
+   "eval_display": {
+    "score": "+5.1",
+    "bar_pct": 92.7
+   }
+  },
+  "warn": true,
+  "mass": 0.381,
+  "n_cands": 4,
+  "grades": {
+   "d1a4": {
+    "p": 0.4982445240020752,
+    "cp": 458,
+    "drop": 0.045533129503273484
+   },
+   "h2h3": {
+    "p": 0.23075588047504425,
+    "cp": -68,
+    "drop": 0.8575722328739394
+   },
+   "f1e2": {
+    "p": 0.15027520060539246,
+    "cp": -206,
+    "drop": 1.0950911069846985
+   },
+   "f3d4": {
+    "p": 0.06515973061323166,
+    "cp": 516,
+    "drop": 0.0
+   }
+  },
+  "timing": {
+   "maia_wall_s": 1.379,
+   "maia_server_ms": 100.632058,
+   "lambda_duration_ms": 103.14,
+   "cold": false,
+   "graviton": "Neoverse-N1 (Graviton2)",
+   "engine_s": 0.937,
+   "engine_searches": 5
+  }
+ },
+ {
+  "kind": "warning, false alarm",
+  "fen": "1r2qrk1/p1pnnpp1/1p5p/8/2N2Q2/P2P2P1/2P2PBP/1R3RK1 b - - 0 25",
+  "elo_self": 1731,
+  "elo_oppo": 1641,
+  "tc": "rapid",
+  "played": "e8d8",
+  "mass_048": 0.624,
+  "grades_048": {
+   "best": "e8d8",
+   "best_cp": -60,
+   "nodes": 120000,
+   "moves": {
+    "b8c8": {
+     "cp": -122,
+     "drop": 0.11088926735800997
+    },
+    "c7c5": {
+     "cp": -179,
+     "drop": 0.20809762570492663
+    },
+    "c7c6": {
+     "cp": -94,
+     "drop": 0.06133527672221051
+    },
+    "d7c5": {
+     "cp": -323,
+     "drop": 0.42322063271214005
+    },
+    "d7f6": {
+     "cp": -231,
+     "drop": 0.29135410862790867
+    },
+    "e7g6": {
+     "cp": -377,
+     "drop": 0.49057631034175075
+    },
+    "e8d8": {
+     "cp": -77,
+     "drop": 0.030802755064231913
+    }
+   }
+  },
+  "payload": {
+   "fen": "1r2qrk1/p1pnnpp1/1p5p/8/2N2Q2/P2P2P1/2P2PBP/1R3RK1 b - - 0 25",
+   "layers": [
+    {
+     "name": "traps",
+     "arrows": [
+      {
+       "from": "e7",
+       "to": "g6",
+       "color": "#F97316",
+       "label": "Ng6"
+      }
+     ],
+     "highlights": [
+      {
+       "square": "g6",
+       "color": "#F97316"
+      }
+     ],
+     "default_visible": true
+    },
+    {
+     "name": "best",
+     "arrows": [
+      {
+       "from": "e8",
+       "to": "d8",
+       "color": "#22C55E",
+       "label": "Qd8"
+      }
+     ],
+     "highlights": [],
+     "default_visible": true
+    },
+    {
+     "name": "human",
+     "arrows": [
+      {
+       "from": "e7",
+       "to": "g6",
+       "color": "#EC4899",
+       "label": "Ng6"
+      },
+      {
+       "from": "c7",
+       "to": "c5",
+       "color": "#EC4899",
+       "label": "c5"
+      },
+      {
+       "from": "b8",
+       "to": "c8",
+       "color": "#EC4899",
+       "label": "Rc8"
+      }
+     ],
+     "highlights": [],
+     "default_visible": false
+    }
+   ],
+   "commentary": "Careful \u2014 this position is a trap at your level. Ng6 looks natural: 58% of 1731-rated rapid players play it, but it drops about 3.0 pawns. Altogether 62% of players at your rating choose a move that loses here. The engine's move is Qd8.",
+   "eval_display": {
+    "score": "+0.8",
+    "bar_pct": 59.4
+   }
+  },
+  "warn": true,
+  "mass": 0.624,
+  "n_cands": 6,
+  "grades": {
+   "e7g6": {
+    "p": 0.5811173319816589,
+    "cp": -378,
+    "drop": 0.46275421055385924
+   },
+   "c7c5": {
+    "p": 0.07959846407175064,
+    "cp": -196,
+    "drop": 0.20694404149147672
+   },
+   "b8c8": {
+    "p": 0.07408560067415237,
+    "cp": -95,
+    "drop": 0.03412393987438589
+   },
+   "d7f6": {
+    "p": 0.07041441649198532,
+    "cp": -216,
+    "drop": 0.23893591337024556
+   },
+   "e8d8": {
+    "p": 0.05334567651152611,
+    "cp": -52,
+    "drop": 0.0
+   },
+   "d7c5": {
+    "p": 0.04311705008149147,
+    "cp": -305,
+    "drop": 0.37008921191368704
+   }
+  },
+  "timing": {
+   "maia_wall_s": 0.381,
+   "maia_server_ms": 104.043192,
+   "lambda_duration_ms": 106.4,
+   "cold": false,
+   "graviton": "Neoverse-N1 (Graviton2)",
+   "engine_s": 1.306,
+   "engine_searches": 7
+  }
+ },
+ {
+  "kind": "quiet",
+  "fen": "r1qr2k1/p3ppbp/2Q2np1/3P4/5B2/2N1P2P/PP3PP1/R4K1R w - - 1 14",
+  "elo_self": 1961,
+  "elo_oppo": 2040,
+  "tc": "blitz",
+  "played": "e3e4",
+  "mass_048": 0,
+  "grades_048": {
+   "best": "g2g4",
+   "best_cp": 185,
+   "nodes": 120000,
+   "moves": {
+    "a1c1": {
+     "cp": 244,
+     "drop": 0.0
+    },
+    "a1d1": {
+     "cp": 59,
+     "drop": 0.21980998912542593
+    },
+    "c6b5": {
+     "cp": -31,
+     "drop": 0.3850165169593499
+    },
+    "c6c8": {
+     "cp": 131,
+     "drop": 0.09139971318240603
+    },
+    "e3e4": {
+     "cp": 145,
+     "drop": 0.0672208871631752
+    },
+    "f1e2": {
+     "cp": 117,
+     "drop": 0.11587518822289278
+    }
+   }
+  },
+  "payload": {
+   "fen": "r1qr2k1/p3ppbp/2Q2np1/3P4/5B2/2N1P2P/PP3PP1/R4K1R w - - 1 14",
+   "layers": [
+    {
+     "name": "best",
+     "arrows": [
+      {
+       "from": "g2",
+       "to": "g4",
+       "color": "#22C55E",
+       "label": "g4"
+      }
+     ],
+     "highlights": [],
+     "default_visible": true
+    },
+    {
+     "name": "human",
+     "arrows": [
+      {
+       "from": "c6",
+       "to": "c8",
+       "color": "#EC4899",
+       "label": "Qxc8"
+      },
+      {
+       "from": "a1",
+       "to": "d1",
+       "color": "#EC4899",
+       "label": "Rd1"
+      },
+      {
+       "from": "e3",
+       "to": "e4",
+       "color": "#EC4899",
+       "label": "e4"
+      }
+     ],
+     "highlights": [],
+     "default_visible": false
+    }
+   ],
+   "commentary": "Most 1961-rated blitz players play Qxc8 (80%), Rd1 (4%), e4 (3%) here. None of the likely moves is a blunder; the engine prefers g4.",
+   "eval_display": {
+    "score": "+2.0",
+    "bar_pct": 72.8
+   }
+  },
+  "warn": false,
+  "mass": 0,
+  "n_cands": 5,
+  "grades": {
+   "c6c8": {
+    "p": 0.7982470989227295,
+    "cp": 94,
+    "drop": 0.17622618052702332
+   },
+   "a1d1": {
+    "p": 0.04045560210943222,
+    "cp": 59,
+    "drop": 0.23938058086384362
+   },
+   "e3e4": {
+    "p": 0.028777964413166046,
+    "cp": 139,
+    "drop": 0.09711579692030803
+   },
+   "f1e2": {
+    "p": 0.02746853232383728,
+    "cp": 106,
+    "drop": 0.15486669078140647
+   },
+   "a1c1": {
+    "p": 0.02740505337715149,
+    "cp": 277,
+    "drop": 0.0
+   }
+  },
+  "timing": {
+   "maia_wall_s": 0.373,
+   "maia_server_ms": 101.304599,
+   "lambda_duration_ms": 108.24,
+   "cold": false,
+   "graviton": "Neoverse-N1 (Graviton2)",
+   "engine_s": 1.118,
+   "engine_searches": 6
+  }
+ }
+]

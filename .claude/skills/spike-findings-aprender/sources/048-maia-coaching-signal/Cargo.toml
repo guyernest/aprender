@@ -1,0 +1,21 @@
+[package]
+name = "maia-coaching-signal"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Spike 048: score held-out Lichess positions with the spike-047 Rust Maia-2.
+[workspace]
+
+[[bin]]
+name = "maia-score"
+path = "src/main.rs"
+
+[dependencies]
+maia2 = { path = "../047-maia2-rust-forward-parity", package = "maia2-rust-forward-parity" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1"
+
+[profile.release]
+debug = false

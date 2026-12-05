@@ -1,0 +1,5 @@
+data/*.zst
+data/positions.jsonl
+data/scored_*.jsonl
+data/graded_*.jsonl
+data/sample_*.jsonl
